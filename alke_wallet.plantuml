@@ -1,0 +1,40 @@
+@startuml AlkeWallet
+!theme plain
+skinparam componentStyle uml2
+
+package "Alke Wallet System" {
+    entity "Moneda" {
+        * currency_id : INTEGER [PK]
+        --
+        * currency_name : TEXT
+        * currency_symbol : TEXT
+    }
+
+    entity "Usuario" {
+        * user_id : INTEGER [PK]
+        --
+        * rut : TEXT [UNIQUE]
+        * nombre : TEXT
+        * email : TEXT [UNIQUE]
+        * password_hash : TEXT
+        * tipo_usuario : TEXT
+        * saldo : REAL [>= 0]
+    }
+
+    entity "Transaccion" {
+        * transaction_id : INTEGER [PK]
+        --
+        * sender_user_id : INTEGER [FK]
+        * receiver_user_id : INTEGER [FK]
+        * currency_id : INTEGER [FK]
+        * importe : REAL [> 0]
+        * transaction_date : TIMESTAMP
+        description : TEXT
+    }
+}
+
+Usuario "1" -- "0..*" Transaccion : realiza (sender)
+Usuario "1" -- "0..*" Transaccion : recibe (receiver)
+Moneda "1" -- "0..*" Transaccion : define divisa
+
+@enduml
